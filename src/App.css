@@ -6,14 +6,72 @@
   font-style: normal;
   font-display: swap; /* Improves performance by showing fallback text first */
 }
+
+@font-face {
+  font-family: 'bitcount';
+  src: url('../src/assets/bitcount.ttf');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'pangolin';
+  src: url('../src/assets/Pangolin-Regular.ttf');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
-  background-color: black;
+  background-color: rgb(41, 43, 39);
   color: white;
+  display: flex;
+  justify-content: center;
 }
 
 body {
-  width: 100%;
+  width: 92%;
   font-size: 10px;
+}
+
+img {
+  background-color: wheat;
+}
+
+.header-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-direction: column;
+}
+
+.game-title {
+  margin: 0;
+  padding-top: 10px;
+  padding-bottom: 5px;
+}
+
+.game-description {
+  font-size: 1.3em;
+  padding-top: 5px;
+  padding-bottom: 15px;
+  font-family: 'pangolin', sans-serif;
+  margin: 0;
+}
+
+.scoreboard {
+  padding-bottom: 10px;
+  position: absolute;
+  right: 10%;
+  top: 30px
+}
+
+.scores {
+  display: block;
+  font-family: 'bitcount', sans-serif;
+
+  font-size: 2em;
 }
 
 .poke-card img {
@@ -24,22 +82,33 @@ body {
 }
 
 .poke-card {
-  /* max-width: 240px;
-  max-height: 300px; */
-  border: 1px solid transparent;
-  border-image: linear-gradient(to right, red, blue, yellow) 1;
+  border: 1px solid white;
+  border-radius: 5px;
   text-align: center;
 }
 
 .poke-card:hover {
   cursor: pointer;
+  box-shadow: rgba(255, 255, 255, 0.815) 0px 5px 15px;
+}
+
+.card-div {
+  padding: 3px;
 }
 
 .card-title {
   display: flex;
-  flex: 1;
+  font-weight: bold;
   justify-content: center;
-  align-items: center;
+  align-self: center;
+  font-size: 1.5em;
+}
+
+.card-data {
+  display: flex;
+  font-size: 1.2em;
+  justify-content: start;
+  
 }
 
 h1 {
@@ -50,7 +119,10 @@ h1 {
 }
 
 .card-grid {
+  /* width: 100%; */
   display: flex;
+  justify-content: center;
+  align-items: center;
   flex-wrap: wrap;
   gap: 15px;
 }

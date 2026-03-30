@@ -1,21 +1,22 @@
 import { useEffect, useState } from "react"
-
-export function Card() {
+import { pokedex, shuffleArray } from "../shuffle";
+export function Card({ score, setScore, highScore, setHighScore }) {
   const [pokemon, setPokemon] = useState([]);
 
-  //ID MAY BE A WAY TO RANDOMIZE POKEMON RECIEVED FROM API
-
   useEffect(() => {
-    const fetchPoke = async () => {
-      for (let i = 0; i < 11; i++) {
+   const fetchPoke = async () => {
+      for (let i = 0; i < 12; i++) {
         try {
-          const num = Math.floor(Math.random() * 1028 + 1) //This can lead to duplicate numbers
-          const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${num}`)
+          const response = await fetch(`https://pokeapi.co/api/v2/pokemon/${pokedex[i]}`)
           const data = await response.json();
+          console.log(data)
           const pokemonData = {
             id: data.id,
             name: data.name.charAt(0).toUpperCase() + data.name.slice(1),
             image: data.sprites.other["official-artwork"].front_default,
+            type: data.types[0].type.name.charAt(0).toUpperCase() + data.types[0].type.name.slice(1),
+            height: data.height / 10, //converting decimeters to meters
+            weight: data.weight / 10, //converting hectograms to kilograms
             clicked: false
           }
           setPokemon((prev) => ([
@@ -23,25 +24,35 @@ export function Card() {
             pokemonData
           ]))
         }   
-      catch {
-        console.log('Unable to fetch pokemon :(')
+        catch (error) {
+          console.log(`An error occurred: ${error}`)
+        }
       }
     }
-    }
     fetchPoke();
-    
   }, [])
 
-  const handleClick = (id) => {
-    const pokeId = Number(id)
-    const temp = [...pokemon];
-    const shuffledArray = temp.map(x => x.id === pokeId ? {...x, clicked: true} : x)
-    for (let i = shuffledArray.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffledArray[i], shuffledArray[j]] = [shuffledArray[j], shuffledArray[i]]
+  const handleClick = (id) => { 
+    const selected = pokemon.find(x => x.id === Number(id));
+
+    setPokemon(prev =>
+      shuffleArray(prev.map(x => x.id === Number(id) ? {...x, clicked: true} : x)));
+    
+    if (!selected.clicked) {
+      const newScore = score + 1;
+      setScore(newScore)
+      if (newScore > highScore) setHighScore(newScore);
+      if (highScore === 11) {
+        alert(`HOLY SHIT YOU'RE SO FUCKING AWESOME!!!`)
+        setScore(0);
+        setPokemon(prev => prev.map(x => ({...x, clicked: false})));
+      }
     }
-    setPokemon(shuffledArray);
-    console.log(pokemon)
+    else {
+      alert('YOU FUCKING SUCK');
+      setScore(0);
+      setPokemon(prev => prev.map(x => ({...x, clicked: false})));
+    }
   }
 
   return (
@@ -52,13 +63,16 @@ export function Card() {
         <img 
         src={item.image} 
         alt="" 
-        width={240}
-        height={300}
+        width={220}
+        height={260}
         loading="lazy"
         />
-
+        <div className="card-div">
           <span className="card-title">{item.name}</span>
-
+          <span className="card-data">Type: {item.type}</span>
+          <span className="card-data">Height: {item.height} m</span>
+          <span className="card-data">Weight: {item.weight} kg</span>
+        </div>
       </div>
 
     ))}

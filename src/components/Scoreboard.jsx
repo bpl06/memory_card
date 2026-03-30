@@ -1,13 +1,11 @@
-import { use, useState } from "react";
 
-export function Scoreboard() { //this may need to be lifted up
-  const [score, setScore] = useState(0);
-  const [highScore, setHighScore] = useState(0);
+
+export function Scoreboard({ score, highScore }) { //this may need to be lifted up
 
   return (
     <div className="scoreboard">
-      <span>Score {score}</span>
-      <span>HighScore {highScore}</span>
+      <span className="scores">Score: {score}</span>
+      <span className="scores">High Score: {highScore}</span>
     </div>
     
   )
